@@ -38,7 +38,7 @@ Patterns use short letters and symbols to save space. Memorizing them takes time
 | \      | SSK     |
 | Y      | Yarn over |
 | +      | Make one |
-| =      | No stitch (placeholder) |
+| =      | No stitch (skip this cell) |
 | <      | Slip one purlwise |
 | >      | Slip one knitwise |
 

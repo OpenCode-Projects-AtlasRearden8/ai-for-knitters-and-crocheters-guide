@@ -59,6 +59,8 @@ Before you start, answer each item. If you say "no" to any, stop and think:
 
 Sometimes a loop slips off the needle entirely and you can't see the bottom of it. Don't panic. Follow the steps: mark the spot, rip out to the marker, then use your crochet hook to gently pull the dropped loop up into a new stitch. If the bottom of the loop is lost, you may have to frog further and re-knit more rows, but you'll always make progress. Every row you re-create is a success.
 
+You can also ask an AI assistant to help diagnose the mistake ("what does this gap mean?") — it can explain what a dropped stitch looks like and confirm the fix steps. Verify any AI diagnosis against your own work and the steps in this guide.
+
 ## Printable Reminder Card
 
 Print and keep this checklist near your workspace. Cut it out and tape it to your needle case:

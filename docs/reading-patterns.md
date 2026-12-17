@@ -14,7 +14,7 @@ You don't need formal training. You need plain English, step by step, and a calm
 
 ## How to Use This Book
 
-1. **Read the sections that match what you're working on.** Start with `reading-patterns.md` if you're staring at a chart.
+1. **Read the sections that match what you're working on.** Start with this guide if you're staring at a chart.
 2. **Print the abbreviation cards** from `abbreviation-cards.md` and tape them next to your needles.
 3. **Do the gauge worksheet** (`gauge-worksheet.md`) once before you start any project.
 4. **Use the AI helpers** mentioned in this guide only as a second pair of eyes — not as the main instruction.
@@ -100,7 +100,7 @@ Even with the guides above, errors happen. Here are the three most frequent, and
 
 ### Mistake 1: Dropped Stitches
 
-Sometimes a stitch falls out between your hands during a row. It looks like a gap. Don't panic. Follow the frogging guide in `fixing-dropped-stitches.md`. The good news: frogging is reversible and calm.
+Sometimes a stitch falls out between your hands during a row. It looks like a gap. Don't panic. Follow the [frogging guide](fixing-dropped-stitches.md). The good news: frogging is reversible and calm.
 
 ### Mistake 2: Wrong Abbreviation
 
@@ -109,6 +109,10 @@ You might misread "k2tog" as just "k2" and leave a stitch behind. Read the abbre
 ### Mistake 3: Gauge Off by One
 
 Your swatch doesn't match the chart. Measure again, pick a different yarn weight, or re-read the chart's gauge line. Most charts list the gauge in stitches per inch; find that number and compare.
+
+## How AI Helps Here (Verified Against Yarn Standards)
+
+You can use an AI assistant as a second pair of eyes when you read a chart or do gauge math — just paste the pattern text and ask, for example, "what does k2tog mean?" or "is my gauge calculation right?". Treat AI like a helpful friend who explains step by step, never as the only authority. Always verify its answer against published yarn standards (for example, the Craft Yarn Council abbreviation and symbol charts) and against your own swatch before starting a real project. If AI disagrees with the standard, trust the standard.
 
 ## Section 5: Printable Abbreviation Cards
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 const BASE = process.cwd();
 const DOCS_DIR = join(BASE, "docs");
@@ -34,10 +34,9 @@ function main() {
   assert(/^Alternatives: /m.test(ideaContent), "idea.md missing 'Alternatives:' line");
   assert(/^Why this wins: /m.test(ideaContent), "idea.md missing 'Why this wins:' line");
   assert(/^VERDICT: BUILD/m.test(ideaContent), "idea.md missing VERDICT: BUILD");
-  assert(/^VERDICT: REJECT /.test(ideaContent) === false, "idea.md must say VERDICT: BUILD");
-  assert(/^VERDICT: BUILD/m.test(ideaContent), "idea.md missing VERDICT: BUILD");
+  assert(!/^VERDICT: REJECT /m.test(ideaContent), "idea.md must say VERDICT: BUILD");
 
-  // ---- Test 2: README.md has Usage section ----
+  // ---- Test 2: README.md has Usage section with copy-paste commands ----
   console.log("Test 2: README.md Usage section...");
   const readmePath = join(BASE, "README.md");
   assert(existsSync(readmePath), "README.md missing");
@@ -45,6 +44,8 @@ function main() {
   assert(/^##?\s+Usage\s*$/m.test(readmeContent), "README.md missing Usage section");
   assert(/npm test/.test(readmeContent), "README Usage should mention npm test");
   assert(/```bash/.test(readmeContent), "README Usage should have bash code blocks");
+  assert(/open site\/index\.html/.test(readmeContent), "README Usage should show how to open site");
+  assert(/Asdale Dynamics, LLC/.test(readmeContent), "README should credit Asdale Dynamics, LLC");
 
   // ---- Test 3: LICENSE has exact copyright line ----
   console.log("Test 3: LICENSE copyright line...");
@@ -77,7 +78,6 @@ function main() {
       const urlMatch = link.match(/\[([^\]]+)\]\(([^)]+)\)/);
       const target = urlMatch[2].trim();
       if (/^https?:/.test(target) || /^mailto:/.test(target)) continue;
-      // strip anchor
       const filePart = target.split("#")[0];
       if (!filePart) continue;
       const resolved = join(DOCS_DIR, filePart);
@@ -99,6 +99,68 @@ function main() {
   const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
   assert(pkg.scripts && pkg.scripts.test, "package.json missing test script");
   assert(pkg.scripts.test.includes("node --test"), "test script should use node --test");
+
+  // ---- Test 8: all relative links in HTML files resolve ----
+  console.log("Test 8: HTML links resolve...");
+  for (const file of SITE_FILES) {
+    const filePath = join(SITE_DIR, file);
+    const content = readFileSync(filePath, "utf8");
+    const hrefs = content.match(/href\s*=\s*["']([^"']+)["']/gi) || [];
+    for (const hrefMatch of hrefs) {
+      const m = hrefMatch.match(/href\s*=\s*["']([^"']+)["']/i);
+      const target = m[1].trim();
+      if (/^https?:/.test(target) || /^mailto:/.test(target) || /^#/.test(target)) continue;
+      // resolve relative to SITE_DIR unless starts with ../
+      let resolved;
+      if (target.startsWith("../")) {
+        resolved = resolve(SITE_DIR, target);
+      } else {
+        resolved = join(SITE_DIR, target);
+      }
+      assert(existsSync(resolved), `link in ${file} points to missing file: ${target}`);
+    }
+    // also check src attributes (images, scripts)
+    const srcs = content.match(/src\s*=\s*["']([^"']+)["']/gi) || [];
+    for (const srcMatch of srcs) {
+      const m = srcMatch.match(/src\s*=\s*["']([^"']+)["']/i);
+      const target = m[1].trim();
+      if (/^https?:/.test(target) || /^mailto:/.test(target)) continue;
+      let resolved;
+      if (target.startsWith("../")) {
+        resolved = resolve(SITE_DIR, target);
+      } else {
+        resolved = join(SITE_DIR, target);
+      }
+      assert(existsSync(resolved), `src in ${file} points to missing file: ${target}`);
+    }
+  }
+
+  // ---- Test 9: no stubs / TODOs / placeholder content ----
+  console.log("Test 9: no stubs, TODOs, or placeholder content...");
+  const allProjectFiles = [
+    ...DOC_FILES.map(f => join(DOCS_DIR, f)),
+    ...SITE_FILES.map(f => join(SITE_DIR, f)),
+    join(BASE, "README.md"),
+    join(BASE, "idea.md"),
+    join(BASE, "LICENSE"),
+    join(BASE, "package.json"),
+  ];
+  const stubPatterns = [
+    /\bTODO\b/i,
+    /\bFIXME\b/i,
+    /\bXXX\b/i,
+    /\bSTUB\b/i,
+    /\bplaceholder content\b/i,
+  ];
+  for (const f of allProjectFiles) {
+    if (!existsSync(f)) continue;
+    const content = readFileSync(f, "utf8");
+    for (const pattern of stubPatterns) {
+      if (pattern.test(content)) {
+        assert(false, `found stub/placeholder in ${f}: ${pattern}`);
+      }
+    }
+  }
 
   console.log("All tests passed!");
 }

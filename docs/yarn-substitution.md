@@ -63,7 +63,7 @@ Pattern says: Worsted, 4 sts/inch, 2 rows per inch. You want to use DK yarn.
 3. To keep the same height, reduce the row count per repeat by the ratio: pattern 2 rows/inch, your 18 sts/inch means 1.5 rows per repeat unit... adjust so the fabric height in inches stays the same.
 4. Write the new numbers into your pattern notes. Do a new swatch and check.
 
-Because this is error-prone by hand, use an online gauge calculator (search for "knit gauge calculator") or ask an AI helper to compute the new cast-on and row counts for your yarn. Always verify the new swatch before starting the real project.
+Because this is error-prone by hand, you can ask an AI assistant to compute the new cast-on and row counts for your yarn, but always verify its answer with a swatch and cross-check against Craft Yarn Council weight standards. Write the new numbers into your pattern notes. Do a new swatch and check.
 
 ## Step 5: Check Color and Feel
 

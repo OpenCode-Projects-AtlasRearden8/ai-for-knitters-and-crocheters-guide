@@ -1,0 +1,6 @@
+Problem: Beginner knitters and crocheters get stuck when a pattern uses abbreviations, chart symbols, or a gauge that does not match their yarn—for example, a new knitter starting a scarf pattern that says "k2tog" with a stitch chart they cannot read, then realizing their swatch does not match the pattern gauge, with no local class or friend to ask for help.
+Who: Self-taught beginner and intermediate knitters and crocheters learning from books or online patterns without formal classes, especially people on a budget or in areas without a local yarn shop or guild.
+Today: They search fragmented blog posts, watch fast YouTube videos, or abandon and "frog" projects in frustration; gauge math is done by hand and often wrong, which leads to ill-fitting garments and wasted yarn.
+Alternatives: Ravelry (pattern database and forums, but no step-by-step beginner gauge and math guide and requires an account); Craft Yarn Council standards (authoritative abbreviation and symbol chart, but not a how-to manual with mistake diagnosis).
+Why this wins: A shame-free, plain-English beginner manual with printable gauge worksheets, abbreviation cards, and a calm frogging guide, plus AI-verified help reading charts, doing gauge math, and substituting yarn against Craft Yarn Council standards.
+VERDICT: BUILD

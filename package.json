@@ -1,0 +1,12 @@
+{
+  "name": "ai-for-knitters-and-crocheters-guide",
+  "version": "1.0.0",
+  "description": "Beginner manual for knitters and crocheters: deciphering patterns, substituting yarns, fixing dropped stitches",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/verify.mjs"
+  },
+  "keywords": ["knitting", "crochet", "beginner", "patterns", "yarn", "gauge"],
+  "author": "Asdale Dynamics, LLC",
+  "license": "MIT"
+}
